@@ -59,6 +59,8 @@ git push
 
 Auth is via the `gh` CLI over HTTPS (account: `paroharsha`). Commit identity: Paromita Harsha <paromita.harsha@gmail.com>. Only commit/push when asked.
 
+**Before every deploy, bump the cache-busting version** on the local `<script src="…?v=…">` tags in `index.html` (all eight share one value, e.g. `?v=20261117a` → `?v=20261118a`). GitHub Pages caches files for 10 minutes; without the bump, visitors can keep running the old `.jsx` files after a push. `index.html` itself is still cached for up to 10 minutes, so a hard refresh may still be needed right after deploying.
+
 ## Editing tips
 
 - **Add or edit a piece of art/writing:** edit the `PIECES` array in `data.jsx`. Put the image in `assets/` and reference it as `assets/<file>`. Include `story` (array of paragraph strings) for pieces with writing.
