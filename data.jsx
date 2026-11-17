@@ -4,6 +4,21 @@
 
 const PIECES = [
   {
+    id: "five-years",
+    title: "Five years",
+    date: "Nov 17, 2026",
+    read: "1 min",
+    palette: ["#4ad15c", "#5b4b9a"],
+    glyph: "serpent",
+    pos: { x: 0.78, y: 0.18 },
+    image: "assets/five-years.webp",
+    excerpt: "But life is not linear.",
+    story: [
+      "November 5th was my wedding anniversary. I have been married to Kartik for five, whole years. Anniversaries and birthdays have a way of making you feel like time is linear. Another year has gone by, time marches on ever forward in a straight line. The world is moving forward in time. History might repeat itself but time cannot be regained once lost. I’ll never experience my fifth wedding anniversary again.",
+      "But life is not linear. It moves forward and backwards, up and down, doubling back on itself when you change your mind about something or standing still when you don’t. It curves around this linear timeline like a planet in irregular motion around the sun. The moment I inhabited that day, when I wished my husband a happy anniversary, will return. It will be a different time and a different world and maybe a different place. But it will be the same moment, I’m sure of that. I will come back to myself year after year to find that very same moment though time keeps pushing me in a seemingly linear trajectory that should make it impossible. Each year as I come back to this moment, I will not have rotted. Thanks to my partner, I will have bloomed.",
+    ],
+  },
+  {
     id: "sun-bear",
     title: "Sun Bear",
     date: "Oct 2, 2026",
