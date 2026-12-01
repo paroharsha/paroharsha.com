@@ -469,9 +469,7 @@ function CardBack({ onClick, delay=0, idx=0, compact=false }){
           <text x="100" y="50" textAnchor="middle" fill="var(--emerald)" fontFamily="var(--font-mono)" fontSize="9" letterSpacing="3">PARO HARSHA</text>
           <text x="100" y="280" textAnchor="middle" fill="var(--accent)" fontFamily="var(--font-display)" fontWeight="500" fontSize="18">— a piece —</text>
         </svg>
-        {/* gold-foil starburst mark + a small moon in the corner */}
-        <Ornament kind="moon" size={compact ? 18 : 26}
-          style={{ position:"absolute", left:"11%", bottom:"9%", transform:"rotate(-12deg)", opacity:.9 }}/>
+        {/* gold-foil starburst mark */}
         <Ornament kind="burst" size={compact ? 96 : 136}
           style={{
             position:"absolute", top:"50%", left:"50%",
