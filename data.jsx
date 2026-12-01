@@ -222,5 +222,21 @@ function Star({ size=13, color="currentColor", style }){
   );
 }
 
+// Gold-foil ornaments (hand-painted scans) — decorative only, never carry meaning.
+const ORNAMENTS = {
+  starNine:  "assets/ornaments/star-nine.webp",
+  starEight: "assets/ornaments/star-eight.webp",
+  moon:      "assets/ornaments/moon.webp",
+  burst:     "assets/ornaments/starburst.webp",
+};
+function Ornament({ kind="starEight", size=24, className, style }){
+  return (
+    <img src={ORNAMENTS[kind]} alt="" aria-hidden="true" draggable={false} className={className}
+      style={{ display:"inline-block", width:size, height:"auto", verticalAlign:"-0.15em",
+               pointerEvents:"none", userSelect:"none", ...style }}/>
+  );
+}
+
 window.PIECES = PIECES;
 window.Star = Star;
+window.Ornament = Ornament;

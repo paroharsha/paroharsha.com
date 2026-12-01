@@ -190,7 +190,7 @@ function Nav({ route, go }){
   return (
     <nav className="top">
       <button className="mark" onClick={()=>go('home')}>
-        <Star size={16} color="var(--ink)" style={{ marginRight:0 }}/>
+        <Ornament kind="starNine" size={20}/>
         <span>Marginalia</span>
       </button>
       <div className="nav-links">
@@ -257,7 +257,7 @@ function DriftingQuote({ onOpen }){
       >
         <div style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:16, marginBottom:26 }}>
           <span style={{ flex:"0 0 70px", height:1, background:"var(--line-strong)" }}/>
-          <Star size={16} color="var(--accent)" style={{ marginRight:0 }}/>
+          <Ornament kind="starEight" size={22}/>
           <span style={{ flex:"0 0 70px", height:1, background:"var(--line-strong)" }}/>
         </div>
         <p style={{
