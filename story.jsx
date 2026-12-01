@@ -38,6 +38,7 @@ function StoryView({ pieceId, onBack, layout="side-by-side" }){
         </h1>
         <p style={{
           fontFamily:"var(--font-display)",
+          fontStyle:"var(--font-display-sub)",
           fontWeight:500,
           fontSize:"clamp(24px, 2.4vw, 32px)",
           lineHeight:1.3,

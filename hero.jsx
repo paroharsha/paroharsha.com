@@ -33,6 +33,7 @@ function Hero({ density="regular", onOpenFeatured }){
 
         <p style={{
           fontFamily:"var(--font-display)",
+          fontStyle:"var(--font-display-sub)",
           fontWeight:500,
           fontSize:"clamp(24px, 2.8vw, 38px)",
           color:"var(--ink-dim)",

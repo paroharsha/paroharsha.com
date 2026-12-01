@@ -3,7 +3,7 @@
 const { useState: useStateA, useEffect: useEffectA } = React;
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "typography": "hand",
+  "typography": "mythical",
   "archive_style": "gallery",
   "story_layout": "side-by-side",
   "motion": 1,
@@ -12,13 +12,16 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "cursorTrail": false
 }/*EDITMODE-END*/;
 
-// Hand-lettered display faces paired with a readable serif body.
-// Flip through these live in the Tweaks panel to choose the handwriting.
+// Display faces paired with a readable serif body.
+// "mythical" is the self-hosted Mythical Romance serif (titles in Regular, subtitles in Italic);
+// the rest are hand-lettered Google fonts. Flip through these live in the Tweaks panel.
+// `sub` is the font-style used for taglines/subtitles under big titles.
 const FONT_PAIRS = {
-  hand:   { display: '"Caveat", "Bradley Hand", cursive',      body: '"Newsreader", Georgia, serif', label: "Hand" },
-  marker: { display: '"Shantell Sans", "Comic Sans MS", cursive', body: '"Newsreader", Georgia, serif', label: "Marker" },
-  pen:    { display: '"Kalam", "Bradley Hand", cursive',       body: '"Newsreader", Georgia, serif', label: "Pen" },
-  casual: { display: '"Gochi Hand", "Bradley Hand", cursive',  body: '"Newsreader", Georgia, serif', label: "Casual" },
+  mythical: { display: '"Mythical Romance", "Cormorant Garamond", Georgia, serif', body: '"Newsreader", Georgia, serif', sub: "italic", label: "Mythical" },
+  hand:     { display: '"Caveat", "Bradley Hand", cursive',      body: '"Newsreader", Georgia, serif', sub: "normal", label: "Hand" },
+  marker:   { display: '"Shantell Sans", "Comic Sans MS", cursive', body: '"Newsreader", Georgia, serif', sub: "normal", label: "Marker" },
+  pen:      { display: '"Kalam", "Bradley Hand", cursive',       body: '"Newsreader", Georgia, serif', sub: "normal", label: "Pen" },
+  casual:   { display: '"Gochi Hand", "Bradley Hand", cursive',  body: '"Newsreader", Georgia, serif', sub: "normal", label: "Casual" },
 };
 
 // Cool grey paper grounds — a quiet vertical shade, no motion.
@@ -37,8 +40,9 @@ function App(){
 
   // apply tweaks to CSS vars
   useEffectA(()=>{
-    const f = FONT_PAIRS[t.typography] || FONT_PAIRS.ethereal;
+    const f = FONT_PAIRS[t.typography] || FONT_PAIRS.mythical;
     document.documentElement.style.setProperty('--font-display', f.display);
+    document.documentElement.style.setProperty('--font-display-sub', f.sub || "normal");
     document.documentElement.style.setProperty('--font-body', f.body);
     document.documentElement.style.setProperty('--motion', t.motion);
     const bg = BG_VARIANTS[t.background] || BG_VARIANTS.paper;
@@ -135,7 +139,7 @@ function App(){
         <TweakRadio
           label="Font pair"
           value={t.typography}
-          options={["hand","marker","pen","casual"]}
+          options={["mythical","hand","marker","pen","casual"]}
           onChange={(v)=>setTweak('typography', v)}
         />
 

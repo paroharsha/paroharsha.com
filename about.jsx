@@ -22,6 +22,7 @@ function About(){
         <div className="glass" style={{ padding:"36px 40px" }}>
           <p style={{
             fontFamily:"var(--font-display)",
+            fontStyle:"var(--font-display-sub)",
             fontWeight:500,
             fontSize:"clamp(28px, 3vw, 42px)",
             lineHeight:1.2,
